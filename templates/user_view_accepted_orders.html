@@ -1,0 +1,30 @@
+{% include "user_header.html" %}
+<section style="background-color: #3498DB; ">
+	<div style="min-height: 500px;">
+		
+		
+<center>
+	<h1>Accepted Orders</h1>
+	<table>
+		<tr>
+			<th>Sl No</th>
+			<th>Item</th>
+			
+			<th>MRP</th>
+			<th>Qty</th>
+			<th>Total</th>
+
+		</tr>
+		{% for row in data['view_order'] %}
+		<tr>
+			<td>{{loop.index}}</td>
+			<td>{{row['name']}}</td>
+			<td>{{row['mrp']}}</td>
+			<td>{{row['o_qty']}}</td>
+			<td>{{row['total']}}</td>
+			<td><a href="user_make_payment?om_id={{row['order_master_id']}}&amount={{row['total']}}">make payment</a></td>
+		</tr>
+		{% endfor %}
+	</table>
+</center>
+{% include "footer.html" %}

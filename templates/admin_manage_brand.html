@@ -1,0 +1,60 @@
+{% include "admin_header.html" %}
+<section style="background-color: #3498DB; ">
+	<div style="min-height: 500px;">
+<center>
+	<form method="post">
+	{% if data['updatess'] %}
+	<h1>Update Brand</h1>
+	<table>
+		<tr>
+			<th>Brand name</th>
+			<td><input type="text" name="bname" value="{{data['updatess'][0]['brand_name']}}"></td>
+		</tr>
+		<tr>
+			<th>Description</th>
+			<td><input type="text" name="desc" value="{{data['updatess'][0]['description']}}"></td>
+		</tr>
+		<tr>
+			<td colspan="2" align="center"><input type="submit" name="submits" value="submit"></td>
+		</tr>
+	</table>
+	{% else %}
+	<h1>Add Brand</h1>
+	<table>
+		<tr>
+			<th>Brand name</th>
+			<td><input type="text" name="bname"></td>
+		</tr>
+		<tr>
+			<th>Description</th>
+			<td><input type="text" name="desc"></td>
+		</tr>
+		<tr>
+			<td colspan="2" align="center"><input type="submit" name="submit" value="submit" class="btn btn-success"></td>
+		</tr>
+	</table>
+	{% endif %}
+	</form>
+
+	<table>
+		
+		<tr>
+			<th>Sl No</th>
+			<th>Brand Name</th>
+			<th>Description</th>
+		</tr>
+	
+
+		{% for row in data['brand'] %}
+		<tr>
+			<td>{{loop.index}}</td>
+			<td>{{row['brand_name']}}</td>
+			<td>{{row['description']}}</td>
+			<td><a href="?action=update&bid={{row['brand_id']}}">Update</a></td>
+			<td><a href="?action=delete&bid={{row['brand_id']}}">Delete</a></td>
+			
+		</tr>
+		{% endfor %}
+	</table>
+</center>
+{% include "footer.html" %}

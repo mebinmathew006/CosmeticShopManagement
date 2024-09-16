@@ -1,0 +1,74 @@
+{% include "admin_header.html" %}
+<section style="background-color: #3498DB; ">
+	<div style="min-height: 500px;">
+<center>
+	<form method="post">
+		{% if data['updatess'] %}
+
+		<h1>Update Vendor details</h1>
+		<table>
+			<tr>
+				<th>Company Name</th>
+				<td><input type="text" name="cname" value="{{data['updatess'][0]['company_name']}}"></td>
+			</tr>
+			<tr>
+				<th>Details</th>
+				<td><input type="text" name="details" value="{{data['updatess'][0]['details']}}"></td>
+			</tr>
+			<tr>
+				<th>Est.Year</th>
+				<td><input type="date" name="est" value="{{data['updatess'][0]['est_year']}}"></td>
+			</tr>
+			<tr>
+				
+				<td colspan="2" align="center"><input type="submit" name="submits" value="update" class="btn btn-success"></td>
+			</tr>
+			{% else %}
+
+		</table>
+
+		<h1>Add Vendor details</h1>
+		<table>
+			<tr>
+				<th>Company Name</th>
+				<td><input type="text" name="cname"></td>
+			</tr>
+			<tr>
+				<th>Details</th>
+				<td><input type="text" name="details"></td>
+			</tr>
+			<tr>
+				<th>Est.Year</th>
+				<td><input type="date" name="est"></td>
+			</tr>
+			<tr>
+				
+				<td colspan="2" align="center"><input type="submit" name="submit" value="submit" class="btn btn-success"></td>
+			</tr>
+
+		</table>
+		{% endif %}
+
+		<table>
+			<tr>
+				<th>Sl No</th>
+				<th>Company Name</th>
+				<th>Details</th>
+				<th>Est.Year</th>
+			</tr>
+			{% for row in data['vendor'] %}
+			<tr>
+				<td>{{loop.index}}</td>
+				<td>{{row['company_name']}}</td>
+				<td>{{row['details']}}</td>
+				<td>{{row['est_year']}}</td>
+				<td><a href="?action=update&vid={{row['vendor_id']}}">Update</a></td>
+				<td><a href="?action=delete&vid={{row['vendor_id']}}">Delete</a></td>
+
+			</tr>
+			{% endfor %}
+		</table>
+		
+	</form>
+</center>
+{% include "footer.html" %}

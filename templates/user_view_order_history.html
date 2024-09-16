@@ -1,0 +1,40 @@
+{% include 'user_header.html' %}
+<section style="background-color: #3498DB; ">
+	<div style="min-height: 500px;">
+		
+
+<center>
+	<form method="post"><br>
+		{% if data['history'] %}
+
+	<h1>Order History</h1><br>
+	<table>
+		<tr>
+			<th>Sl.No</th>
+			<th>Item Name</th>
+			<th>Quantity</th>
+			<th>Amount</th>
+			<th>Paid on</th>
+		</tr>
+		{% for row in data['history'] %}
+		<tr>
+			<td>{{ loop.index }}</td>
+			<td>{{ row['name'] }}</td>
+			<td>{{ row['oq'] }}</td>
+			<td>{{ row['total'] }}</td>
+			<td>{{ row['date'] }}</td>
+		</tr>
+		{% endfor %}
+	</table>
+
+</form>
+{% else %}
+<br><br><br>
+<h2>No Order History</h2><br>
+
+
+{% endif %}
+</center>
+
+
+{% include 'footer.html' %}

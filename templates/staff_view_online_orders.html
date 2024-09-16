@@ -1,0 +1,33 @@
+{% include "staff_header.html" %}
+<section style="background-color: #3498DB; ">
+	<div style="min-height: 500px;">
+
+		
+<center>
+	<h1>Online Orders</h1>
+	<table>
+		<tr>
+			<th>Sl No</th>
+		
+			<th>Item</th>
+			<th>MRP</th>
+			<th>Quantity</th>
+			<th>Total</th>
+			<th>Status</th>
+		</tr>
+
+		{% for row in data['order'] %}
+		<tr>
+			<td>{{loop.index}}</td>
+		
+			<td>{{row['name']}}</td>
+			<td>{{row['mrp']}}</td>
+			<td>{{row['o_qty']}}</td>
+			<td>{{row['total']}}</td>
+			<td>{{row['status']}}</td>
+			<td><a href="staff_view_user_details?uid={{row['user_id']}}">View User Details</a></td>
+		</tr>
+		{% endfor %}
+	</table>
+</center>
+{% include "footer.html" %}

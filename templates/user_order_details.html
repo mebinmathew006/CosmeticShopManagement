@@ -1,0 +1,36 @@
+{% include "user_header.html" %}
+<section style="background-color: #3498DB; ">
+	<div style="min-height: 500px;">
+		
+<center>
+	<form method="post">
+	{% if data['order'] %}
+	<table>
+		<tr>
+			
+
+			<th>Item Name</th>
+			<td><input type="text" name="item" value="{{data['item'][0]['item_name']}}" readonly></td>
+			
+		</tr>
+	<tr>
+		<th>Quantity</th>
+		<td><input type="text" name="qty" value="{{data['item'][0]['quantity']}}" readonly></td>
+	</tr>
+	<tr>
+		<th>Amount</th>
+		<td><input type="text" name="amount" value="{{data['item'][0]['amount']}}" readonly></td>
+	</tr>
+	<tr>
+		<th>Total</th>
+		<td><input type="text" name="total" value="{{data['item'][0]['total']}}" readonly></td>
+	</tr>
+	<tr>
+		<td colspan="2" align="center"><input type="submit" name="ok" value="ok"></td>
+	</tr>
+	</table>
+	{% endif %}
+	</form>
+		
+</center>
+{% include "footer.html" %}

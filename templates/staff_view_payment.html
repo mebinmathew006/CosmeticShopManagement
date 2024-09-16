@@ -1,0 +1,25 @@
+{% include "staff_header.html" %}
+<section style="background-color: #3498DB; ">
+	<div style="min-height: 500px;">
+
+		
+<center>
+	<h1>Payments</h1>
+	<table>
+		<tr>
+			<th>Sl No</th>
+			<th>username</th>
+			<th>Amount</th>
+			<th>Date</th>
+		</tr>
+
+		{% for row in data['payment'] %}
+		<tr>
+			<td>{{loop.index}}</td>
+			<td>{{row['amount']}}</td>
+			<td>{{row['date']}}</td>
+		</tr>
+		{% endfor %}
+	</table>
+</center>
+{% include "footer.html"  %}

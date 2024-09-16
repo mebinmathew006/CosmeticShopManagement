@@ -1,0 +1,72 @@
+{% include "admin_header.html" %}
+
+ <script type="text/javascript">
+ 	function TextOnTextChange()
+ 	{
+ 		var x =document.getElementById("p_amount").value;
+ 		var y =document.getElementById("p_qnty").value;
+ 		document.getElementById("t_amount").value = x * y;
+ 	}
+
+ </script>  
+<center>
+	<form method="post">
+		<table>
+			<!-- <tr>
+				<th>Staff</th>
+				<td>
+					<select name="staff">
+						{% for row in data['staff'] %}
+						<option value="{{row['staff_id']}}">{{row['st_name']}}</option>
+						{% endfor %}
+					
+					</select>
+				</td>
+			</tr> -->
+			<tr>
+				<th>Vendor</th>
+				<td>
+					<select name="vendor">
+						{% for row in data['vendor'] %}
+						<option value="{{row['vendor_id']}}">{{row['company_name']}}</option>
+						{% endfor %}
+					
+					</select>
+				</td>
+			</tr>
+
+			<tr>
+				<th>MRP</th>
+				<td><input type="text" name="mrp" id="p_amount" value="{{ data['mrp'] }}"></td>
+			</tr>
+			<tr>
+				<th>Purchase Quantity</th>
+				<td><input type="text" name="pqnty" id="p_qnty" onchange="TextOnTextChange()"></td>
+			</tr>
+			<tr>
+				<th>Purchase Total</th>
+				<td><input type="text" name="ptotal" id="t_amount"></td>
+			</tr>
+			<tr>
+				<th>Batch No</th>
+				<td><input type="text" name="bnum"></td>
+			</tr>
+
+			<tr>
+				<th>Mfd.Date </th>
+				<td><input type="date" name="mfd"></td>
+			</tr>
+
+			<tr>
+				<th>Exp.Date </th>
+				<td><input type="date" name="expd"></td>
+			</tr>
+
+			<tr>
+				<td colspan="2" align="center"><input type="submit" name="purchase" value="Purchase"></td>
+			</tr>
+		</table>
+		
+	</form>
+</center>
+{% include "footer.html" %}

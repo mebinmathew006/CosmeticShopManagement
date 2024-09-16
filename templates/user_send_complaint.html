@@ -1,0 +1,42 @@
+{% include "user_header.html" %}
+<section style="background-color: #3498DB; ">
+	<div style="min-height: 500px;">
+		
+<form method="post">
+	<center>
+		<h1>COMPLAINTS</h1>
+		<table>
+			<tr>
+				<th>Complaint</th>
+				<td><textarea name="Complaint"></textarea></td>
+			</tr>
+			<tr>
+				<td align="center" colspan="2"><input type="submit" value="sent" name="submit"></td>
+			</tr>
+		</table>
+		<br>
+		<br>
+		<h1>REPLY</h1>
+		<table>
+			<tr>
+				<th>Sno</th>
+				<th>Complaint</th>
+				<th>Reply</th>
+				<th>Date and time</th>
+			</tr>
+
+			{% for row in data['complaints'] %}
+
+			<tr>
+				<td>{{ loop.index }}</td>
+				<td>{{ row['complaint'] }}</td>
+				<td>{{ row['reply'] }}</td>
+				<td>{{ row['date_time'] }}</td>
+			</tr>
+
+			{% endfor %}
+
+		</table>
+	</center>
+</form>
+{% include "footer.html" %}

@@ -1,0 +1,53 @@
+	
+{% include "staff_header.html" %}
+<section style="background-color: #3498DB; ">
+	<div style="min-height: 500px;">
+
+		
+<center>
+	<h1>User Details</h1>
+
+	<table>
+		<tr>
+			<th>Sl NO</th>
+			<th>Name</th>
+			
+		
+			
+			
+		
+			<th>House Name</th>
+		
+			<th>Place</th>
+			
+		
+			<th>Pincode</th>
+			
+		
+			<th>Phone</th>
+			
+		
+			<th>Email</th>
+			
+		
+		
+	
+			
+		
+		</tr>
+		{% for row in data['user'] %}
+		<tr>
+			<td>{{loop.index}}</td>
+			<td>{{row['first_name']}} {{row['last_name']}}</td>
+			<td>{{row['house_name']}}</td>
+			<td>{{row['place']}}</td>
+			<td>{{row['pincode']}}</td>
+			<td>{{row['phone']}}</td>
+			<td>{{row['email']}}</td>
+		</tr>
+		{% endfor %}
+	</table>
+</center>
+
+
+{% include "footer.html" %}

@@ -1,0 +1,53 @@
+{% include "user_header.html" %}
+<section style="background-color: #3498DB; ">
+	<div style="min-height: 500px;">
+		
+<script type="text/javascript">
+	function TextOnTextChange()
+	{
+		var x =document.getElementById("p_amount").value;
+		var y =document.getElementById("p_qnty").value;
+		document.getElementById("t_amount").value = x * y;
+	}
+
+</script> 
+
+<center>
+	<form method="post">
+		{% if data['item'] %}
+		<h1>Order A product</h1>
+		<table>
+			<tr>
+				<th>Quantity</th>
+				<td><input type="text" name="qty" id="p_qnty" onchange="TextOnTextChange()"></td>
+			</tr>
+
+
+			<tr>
+				<th>Amount</th>
+				<td><input type="text" name="amount" value="{{data['item'][0]['mrp']}}" id="p_amount"></td>
+			</tr>
+			<tr>
+				<th>Total</th>
+				<td><input type="text" name="total"  id="t_amount"></td>
+			</tr>
+
+			<tr>
+				<td colspan="2" align="center"><input type="submit" name="submit" value="ADD To Buy"></td>
+			</tr>
+
+		</table>
+	
+		{% else %}
+<br><br><br>
+<h2>You have no Products</h2><br>
+<!-- <h3><a class="btn btn-primary" href="user_view_products">Click Here to Purchase </a></h3> -->
+<br><br><br>
+{% endif %}
+
+
+	</form>
+	
+</center>
+
+{% include "footer.html" %}

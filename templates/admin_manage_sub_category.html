@@ -1,0 +1,84 @@
+{% include "admin_header.html" %}
+<section style="background-color: #3498DB; ">
+	<div style="min-height: 500px;">
+<center>
+	<form method="post">
+	{% if data['updatess'] %}
+	<h1>Update Subategory</h1>
+	<table>
+		<tr>
+			<th>Category name</th>
+			<td>
+				<select name="cname">
+					{% for row in data['cat'] %}
+					<option value="{{row['cat_id']}}">{{row['cat_name']}}</option>
+					{% endfor %}
+					
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<th>Subategory name</th>
+			<td><input type="text" name="sname" value="{{data['updatess'][0]['subcat_name']}}"></td>
+		</tr>
+		<tr>
+			<th>Subategory Description</th>
+			<td><input type="text" name="desc" value="{{data['updatess'][0]['description']}}"></td>
+		</tr>
+		<tr>
+			<td colspan="2" align="center"><input type="submit" name="submits" value="submit" class="btn btn-success"></td>
+		</tr>
+	</table>
+	{% else %}
+	<h1>Add Subategory</h1>
+	<table>
+		<tr>
+			<th>Category name</th>
+			<td>
+				<select name="cname">
+					{% for row in data['cat'] %}
+					<option value="{{row['cat_id']}}">{{row['cat_name']}}</option>
+					{% endfor %}
+					
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<th>Subcategory name</th>
+			<td><input type="text" name="sname"></td>
+		</tr>
+		<tr>
+			<th>Description</th>
+			<td><input type="text" name="desc"></td>
+		</tr>
+		<tr>
+			<td colspan="2" align="center"><input type="submit" name="submit" value="submit" class="btn btn-success"></td>
+		</tr>
+	</table>
+	{% endif %}
+	</form>
+
+	<table>
+		
+		<tr>
+			<th>Sl No</th>
+			<th>Subcategory Name</th>
+			<th>Categtory Name</th>
+			<th>Category Description</th>
+		</tr>
+	
+
+		{% for row in data['subcat'] %}
+		<tr>
+			<td>{{loop.index}}</td>
+			<td>{{row['subcat_name']}}</td>
+			<td>{{row['cat_name']}}</td>
+			<td>{{row['description']}}</td>
+			<td><a href="?action=update&sid={{row['subcat_id']}}">Update</a></td>
+			<td><a href="?action=delete&sid={{row['subcat_id']}}">Delete</a></td>
+			
+		</tr>
+		{% endfor %}
+	</table>
+</center>
+{% include "footer.html" %}
